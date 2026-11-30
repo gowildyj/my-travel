@@ -313,3 +313,39 @@
 .expense-row strong {
   font-size: 15px;
 }
+
+.expense-payment {
+  display: flex;
+  gap: 16px;
+  margin-block: 10px;
+}
+
+.expense-payment legend {
+  font-weight: 600;
+}
+
+.expense-payment label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+}
+
+.expense-payment input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+.expense-form textarea {
+  display: block;
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.expense-memo {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

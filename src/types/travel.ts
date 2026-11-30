@@ -25,7 +25,9 @@ export type Expense = {
     title: string;
     amount: number;
     currency: "KRW" | "CNY";
-    owner: string;
+    owner?: string; // Present on older saved expenses.
+    payment?: "card" | "cash";
+    memo?: string;
 };
 
 export type Reservation = {

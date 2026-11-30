@@ -35,16 +35,13 @@ export function PlaceDetailPage({
 }: ContentDetailProps) {
     const visit = item.kind === "foods" ? undefined : item;
     const facts = [
+        { label: "지역", value: visit?.area },
         { label: "주소", value: visit?.address, copyable: true },
         { label: "전화번호", value: visit?.phone, copyable: true },
         { label: "운영시간", value: visit?.hours },
         {
             label: "입장료",
             value: item.kind === "places" ? item.admission : undefined,
-        },
-        {
-            label: "발음",
-            value: item.kind === "foods" ? item.pronunciation : undefined,
         },
         {
             label: "주요 식재료",
@@ -73,12 +70,8 @@ export function PlaceDetailPage({
     return (
         <DetailLayout title={item.name} image={item.image} onClose={onClose}>
             <span className="section-kicker">{contentCategory(item)}</span>
-            <div className="section-heading">
+            <div className="section-heading content-title">
                 <h2>{item.name}</h2>
-                <CopyButton
-                    label="장소명 복사"
-                    onCopy={() => copy(item.name)}
-                />
                 <button
                     className={`icon-button ${favorite ? "liked" : ""}`}
                     aria-label="즐겨찾기"
@@ -91,13 +84,17 @@ export function PlaceDetailPage({
                     />
                 </button>
             </div>
-            <div className="chinese-name">
+            <div className="content-local-name">
                 <strong lang={book.languageTag}>{item.localName}</strong>
-                <CopyButton
-                    label="현지어 이름 복사"
-                    onCopy={() => copy(item.localName)}
-                />
             </div>
+            {(item.pronunciation || item.koreanReading) && (
+                <div className="content-pronunciation">
+                    {item.pronunciation && <span>{item.pronunciation}</span>}
+                    {item.koreanReading && (
+                        <span>한글로 읽기 · {item.koreanReading}</span>
+                    )}
+                </div>
+            )}
             <p>{item.description}</p>
             {item.sample && (
                 <p className="muted">샘플 정보 · 실제 방문 전에 확인하세요.</p>
@@ -177,13 +174,51 @@ export function PlaceDetailPage({
                     ))}
                 </section>
             )}
-            {item.image && <p className="muted">사진은 참고 이미지입니다.</p>}
-            <button
-                className="primary-button full"
-                onClick={() => copy(item.localName)}
-            >
-                현지어 이름 복사
-            </button>
+            {visit?.visitTip && (
+                <section className="detail-related">
+                    <h3>방문 팁</h3>
+                    <p>{visit.visitTip}</p>
+                </section>
+            )}
+            {visit?.sources && (
+                <section className="detail-related detail-sources">
+                    <h3>참고 자료</h3>
+                    <ul>
+                        {visit.sources.map((source) => (
+                            <li key={source.url}>
+                                <a
+                                    href={source.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    {source.title}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+            {item.imageCredit ? (
+                <p className="muted detail-sources">
+                    <a
+                        href={item.imageCredit.url}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        {item.imageCredit.caption}
+                    </a>
+                    {" · "}
+                    <a
+                        href={item.imageCredit.licenseUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        라이선스
+                    </a>
+                </p>
+            ) : (
+                item.image && <p className="muted">사진은 참고 이미지입니다.</p>
+            )}
         </DetailLayout>
     );
 }

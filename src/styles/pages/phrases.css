@@ -1,45 +1,35 @@
-/* ========================================
-   TRAVEL PHRASES
-======================================== */
-
-.phrase-list {
-  display: flex;
-  flex-direction: column;
-}
-
 .phrase-card {
-  padding: 20px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
   border-bottom: 1px solid var(--border);
 }
 
-.phrase-card > p {
+.phrase-open {
+  display: grid;
+  gap: 2px;
+  padding: 6px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.phrase-open strong {
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--primary-dark);
+}
+
+.phrase-open small {
   font-size: 14px;
   color: var(--muted);
 }
 
-.phrase-chinese {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 8px 0;
-}
-
-.phrase-chinese h2 {
-  font-size: 23px;
-  font-weight: 650;
-  line-height: 1.7;
-}
-
-.phrase-card > span {
-  font-size: 14px;
-  color: #879183;
-}
-
 .phrase-controls {
   display: grid;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .phrase-controls label {
@@ -53,21 +43,14 @@
 
 .phrase-controls .chips {
   margin: 0;
+  padding-bottom: 6px;
 }
 
-.phrase-controls > button {
-  justify-self: start;
-}
-
-.phrase-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 8px;
-}
-
-.phrase-actions button {
-  min-height: 44px;
+.phrase-saved-filter {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  padding-inline: 10px;
 }
 
 .phrase-display {

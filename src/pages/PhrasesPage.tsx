@@ -1,6 +1,6 @@
-import { Heart, Maximize2 } from "lucide-react";
+import { Heart } from "lucide-react";
+import { useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CopyButton } from "../components/common/CopyButton";
 import type { Phrasebook, TravelPhrase } from "../types/content";
 
 type PhrasesPageProps = {
@@ -8,7 +8,6 @@ type PhrasesPageProps = {
     favorites: string[];
     toggleFavorite: (id: string) => void;
     onShow: (phrase: TravelPhrase) => void;
-    copy: (text: string) => void;
 };
 
 function normalize(value: string) {
@@ -19,44 +18,62 @@ function normalize(value: string) {
         .toLowerCase();
 }
 
+const compact = (value: string) => value.replace(/\s+/gu, "");
+
 export function PhrasesPage({
     book,
     favorites,
     toggleFavorite,
     onShow,
-    copy,
 }: PhrasesPageProps) {
     const [params, setParams] = useSearchParams();
-    const query = params.get("q") ?? "";
+    // Keep the input independent of router updates so typing and IME composition
+    // can finish even when the hash route is being replaced.
+    const [query, setQuery] = useState(() => params.get("q") ?? "");
+    const composing = useRef(false);
     const category = params.get("category") ?? "";
     const savedOnly = params.has("saved");
     const categories = [
         ...new Set(book.phrases.map((phrase) => phrase.category)),
     ];
-    const words = normalize(query.trim()).split(/\s+/u).filter(Boolean);
+    const normalized = normalize(query.trim());
+    const terms = normalized.split(/\s+/u).filter(Boolean);
+    const compactQuery = compact(normalized);
 
     function updateFilter(key: string, value: string) {
         const next = new URLSearchParams(params);
         if (value) next.set(key, value);
         else next.delete(key);
-        setParams(next, { replace: true, preventScrollReset: true });
+        if (next.toString() !== params.toString()) {
+            setParams(next, { replace: true, preventScrollReset: true });
+        }
     }
 
     const matches = book.phrases.filter((phrase) => {
-        const text = normalize(
-            [
-                phrase.translation,
-                phrase.text,
-                phrase.pronunciation,
-                ...phrase.keywords,
-            ].join(" "),
-        );
+        if (category && category !== phrase.category) return false;
+        if (savedOnly && !favorites.includes(phrase.id)) return false;
+        const fields = [
+            phrase.translation,
+            phrase.text,
+            phrase.pronunciation,
+            ...phrase.keywords,
+        ].map((field) => compact(normalize(field)));
         return (
-            (!category || category === phrase.category) &&
-            (!savedOnly || favorites.includes(phrase.id)) &&
-            words.every((word) => text.includes(word))
+            fields.some((field) => field.includes(compactQuery)) ||
+            terms.every((term) => fields.some((field) => field.includes(term)))
         );
     });
+
+    const categoryChip = (option: string) => (
+        <button
+            key={option}
+            className={`chip ${option === category ? "active" : ""}`}
+            aria-pressed={option === category}
+            onClick={() => updateFilter("category", option)}
+        >
+            {option || "전체"}
+        </button>
+    );
 
     return (
         <>
@@ -67,65 +84,67 @@ export function PhrasesPage({
                     type="search"
                     value={query}
                     placeholder={`한국어, ${book.languageName}, 발음 또는 키워드`}
-                    onChange={(event) => updateFilter("q", event.target.value)}
+                    onCompositionStart={() => {
+                        composing.current = true;
+                    }}
+                    onCompositionEnd={(event) => {
+                        composing.current = false;
+                        setQuery(event.currentTarget.value);
+                        updateFilter("q", event.currentTarget.value);
+                    }}
+                    onChange={(event) => {
+                        setQuery(event.target.value);
+                        if (!composing.current)
+                            updateFilter("q", event.target.value);
+                    }}
                 />
                 <div className="chips" aria-label="표현 분류">
-                    {["", ...categories].map((option) => (
-                        <button
-                            key={option}
-                            className={`chip ${option === category ? "active" : ""}`}
-                            aria-pressed={option === category}
-                            onClick={() => updateFilter("category", option)}
-                        >
-                            {option || "전체"}
-                        </button>
-                    ))}
+                    {categoryChip("")}
+                    <button
+                        className={`chip phrase-saved-filter ${savedOnly ? "active" : ""}`}
+                        aria-label="즐겨찾기만 보기"
+                        aria-pressed={savedOnly}
+                        onClick={() =>
+                            updateFilter("saved", savedOnly ? "" : "1")
+                        }
+                    >
+                        <Heart
+                            size={19}
+                            fill={savedOnly ? "currentColor" : "none"}
+                        />
+                    </button>
+                    {categories.map(categoryChip)}
                 </div>
-                <button
-                    className={`chip ${savedOnly ? "active" : ""}`}
-                    aria-pressed={savedOnly}
-                    onClick={() => updateFilter("saved", savedOnly ? "" : "1")}
-                >
-                    즐겨찾기만 보기
-                </button>
             </div>
             <div className="phrase-list">
-                {matches.map((phrase) => (
-                    <article className="phrase-card" key={phrase.id}>
-                        <p>{phrase.translation}</p>
-                        <div className="phrase-chinese">
-                            <h2 lang={book.languageTag}>{phrase.text}</h2>
-                            <CopyButton
-                                label={`${book.languageName} 복사`}
-                                onCopy={() => copy(phrase.text)}
-                            />
-                        </div>
-                        <span>{phrase.pronunciation}</span>
-                        <div className="phrase-actions">
+                {matches.map((phrase) => {
+                    const saved = favorites.includes(phrase.id);
+                    return (
+                        <article className="phrase-card" key={phrase.id}>
                             <button
-                                className="text-link"
+                                className="phrase-open"
                                 onClick={() => onShow(phrase)}
                             >
-                                <Maximize2 size={17} /> 크게 보기
+                                <strong lang={book.languageTag}>
+                                    {phrase.text}
+                                </strong>
+                                <span>{phrase.translation}</span>
+                                <small>{phrase.pronunciation}</small>
                             </button>
                             <button
-                                className={`icon-button ${favorites.includes(phrase.id) ? "liked" : ""}`}
+                                className={`icon-button ${saved ? "liked" : ""}`}
                                 aria-label={`${phrase.translation} 즐겨찾기`}
-                                aria-pressed={favorites.includes(phrase.id)}
+                                aria-pressed={saved}
                                 onClick={() => toggleFavorite(phrase.id)}
                             >
                                 <Heart
                                     size={21}
-                                    fill={
-                                        favorites.includes(phrase.id)
-                                            ? "currentColor"
-                                            : "none"
-                                    }
+                                    fill={saved ? "currentColor" : "none"}
                                 />
                             </button>
-                        </div>
-                    </article>
-                ))}
+                        </article>
+                    );
+                })}
                 {matches.length === 0 && (
                     <p className="empty-state" role="status">
                         조건에 맞는 표현이 없습니다.

@@ -3,10 +3,12 @@ import { useState } from "react";
 import { useSaved } from "../hooks/useSaved";
 import type { Expense } from "../types/travel";
 
-export function BudgetPage({ member }: { member: string }) {
+export function BudgetPage() {
     const [draft, setDraft] = useState("");
     const [amount, setAmount] = useState("");
     const [currency, setCurrency] = useState<"KRW" | "CNY">("CNY");
+    const [payment, setPayment] = useState<"card" | "cash">("card");
+    const [memo, setMemo] = useState("");
     const [expenses, setExpenses] = useSaved<Expense[]>("mt:expenses", []);
 
     return (
@@ -31,7 +33,9 @@ export function BudgetPage({ member }: { member: string }) {
             </div>
 
             <form
-                data-unsaved-draft={draft.length > 0 || amount.length > 0}
+                data-unsaved-draft={
+                    draft.length > 0 || amount.length > 0 || memo.length > 0
+                }
                 className="expense-form"
                 onSubmit={(event) => {
                     event.preventDefault();
@@ -48,12 +52,14 @@ export function BudgetPage({ member }: { member: string }) {
                             title: draft.trim(),
                             amount: number,
                             currency,
-                            owner: member,
+                            payment,
+                            memo: memo.trim() || undefined,
                         },
                         ...old,
                     ]);
                     setDraft("");
                     setAmount("");
+                    setMemo("");
                 }}
             >
                 <input
@@ -83,6 +89,34 @@ export function BudgetPage({ member }: { member: string }) {
                         aria-label="지출 금액"
                     />
                 </div>
+                <fieldset className="expense-payment">
+                    <legend>결제 수단</legend>
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            checked={payment === "card"}
+                            onChange={() => setPayment("card")}
+                        />{" "}
+                        카드
+                    </label>
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            checked={payment === "cash"}
+                            onChange={() => setPayment("cash")}
+                        />{" "}
+                        현금
+                    </label>
+                </fieldset>
+                <textarea
+                    value={memo}
+                    onChange={(event) => setMemo(event.target.value)}
+                    rows={2}
+                    placeholder="메모 (선택)"
+                    aria-label="지출 메모 (선택)"
+                />
                 <button
                     className="primary-button full"
                     disabled={!draft.trim() || Number(amount) <= 0}
@@ -96,7 +130,14 @@ export function BudgetPage({ member }: { member: string }) {
                     <div className="expense-row" key={item.id}>
                         <div>
                             <strong>{item.title}</strong>
-                            <p>{item.owner}</p>
+                            {item.payment && (
+                                <p>
+                                    {item.payment === "cash" ? "현금" : "카드"}
+                                </p>
+                            )}
+                            {item.memo && (
+                                <p className="expense-memo">{item.memo}</p>
+                            )}
                         </div>
                         <strong>
                             {item.currency === "KRW" ? "₩" : "¥"}

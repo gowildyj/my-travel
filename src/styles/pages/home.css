@@ -192,7 +192,8 @@
 .category-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 16px;
+  margin-top: 12px;
 }
 
 .category-card {
@@ -298,7 +299,7 @@
   font-style: italic;
   text-align: center;
   margin: 28px 0 2px;
-  color: #91998b;
+  color: var(--muted);
   font-size: 13px;
 }
 

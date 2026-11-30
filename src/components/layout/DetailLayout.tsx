@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { X } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { Photo } from "../common/Photo";
@@ -16,12 +16,12 @@ export function DetailLayout({
     onClose,
     children,
 }: DetailLayoutProps) {
-    const back = useRef<HTMLButtonElement>(null);
+    const close = useRef<HTMLButtonElement>(null);
     const detail = useRef<HTMLElement>(null);
 
     useLayoutEffect(() => {
         detail.current?.scrollTo(0, 0);
-        back.current?.focus({ preventScroll: true });
+        close.current?.focus({ preventScroll: true });
     }, [title]);
 
     return (
@@ -37,8 +37,13 @@ export function DetailLayout({
                 }}
             >
                 <div className="detail-toolbar">
-                    <button ref={back} className="back-link" onClick={onClose}>
-                        <ArrowLeft size={21} /> 뒤로가기
+                    <button
+                        ref={close}
+                        className="icon-button"
+                        aria-label="닫기"
+                        onClick={onClose}
+                    >
+                        <X size={24} />
                     </button>
                 </div>
                 {image && (

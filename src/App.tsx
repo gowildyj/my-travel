@@ -215,7 +215,7 @@ function TravelApp() {
         checklist: <ChecklistPage key="checklist" />,
         notes: <NotesPage />,
         reservations: <ReservationsPage />,
-        expenses: <BudgetPage member={member} />,
+        expenses: <BudgetPage />,
         shopping: <ChecklistPage key="shopping" isShopping />,
         phrases: (
             <PhrasesPage
@@ -223,7 +223,6 @@ function TravelApp() {
                 favorites={phraseFavorites}
                 toggleFavorite={togglePhraseFavorite}
                 onShow={openPhrase}
-                copy={copy}
             />
         ),
     };
@@ -342,7 +341,6 @@ function TravelApp() {
                 <PhraseDisplayPage
                     phrase={phrase}
                     languageTag={phrasebook.languageTag}
-                    copy={copy}
                     onClose={closeDetail}
                 />
             )}

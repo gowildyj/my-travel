@@ -2,15 +2,21 @@ type ContentIdentity = {
     id: number;
     name: string;
     localName: string;
+    pronunciation?: string;
+    koreanReading?: string;
     image?: string;
     description: string;
     sample?: boolean;
+    imageCredit?: { caption: string; url: string; licenseUrl: string };
 };
 
 type VisitInformation = {
     address?: string;
     phone?: string;
     hours?: string;
+    area?: string;
+    visitTip?: string;
+    sources?: { title: string; url: string }[];
     mapUrl?: string;
     note?: string;
 };

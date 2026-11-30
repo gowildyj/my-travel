@@ -16,6 +16,8 @@ html:has(.detail-overlay) {
 }
 
 .detail-toolbar {
+  display: flex;
+  justify-content: flex-end;
   position: sticky;
   top: 0;
   z-index: 1;
@@ -24,9 +26,9 @@ html:has(.detail-overlay) {
   background: var(--background);
 }
 
-.detail-toolbar .back-link {
-  min-height: 44px;
-  margin: 0;
+.detail-toolbar .icon-button {
+  color: var(--primary-dark);
+  background: var(--primary-light);
 }
 
 .detail-cover > img {
@@ -48,20 +50,26 @@ html:has(.detail-overlay) {
   line-height: 1.9;
 }
 
-.chinese-name {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  border-radius: 13px;
-  background: #e8eee5;
-  padding: 9px 14px;
-  color: var(--primary-dark);
+.content-title {
+  margin-bottom: 2px;
 }
 
-.chinese-name strong {
-  font-size: 25px;
+.content-local-name {
+  color: var(--primary-dark);
+  font-size: 22px;
   overflow-wrap: anywhere;
+}
+
+.content-pronunciation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted);
+}
+
+.detail-sources a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .detail-facts > div {
@@ -80,10 +88,14 @@ html:has(.detail-overlay) {
 .detail-facts dd {
   display: flex;
   gap: 8px;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.detail-facts dd button {
+  margin-block: -9px;
 }
 
 .detail-facts dd button,

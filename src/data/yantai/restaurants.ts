@@ -7,6 +7,8 @@ export const restaurants: Restaurant[] = [
         id: 5,
         name: "현지 카페",
         localName: "咖啡馆",
+        pronunciation: "Kāfēiguǎn",
+        koreanReading: "카페이관",
         image: images.cafe,
         description: "여행 중 잠시 쉬어갈 카페 후보입니다.",
         recommendedMenu: ["따뜻한 커피", "차", "디저트"],
@@ -19,6 +21,8 @@ export const restaurants: Restaurant[] = [
         id: 11,
         name: "산둥 요리 식당 후보",
         localName: "鲁菜馆",
+        pronunciation: "Lǔcàiguǎn",
+        koreanReading: "루차이관",
         description:
             "만두와 해산물, 채소 요리를 함께 주문할 수 있는 식당을 찾아보세요.",
         recommendedMenu: [
