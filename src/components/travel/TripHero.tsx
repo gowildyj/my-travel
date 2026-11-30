@@ -1,10 +1,14 @@
+import { Photo } from "../common/Photo";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { images } from "../../data/yantai/images";
 
 export function TripHero({ onSchedule }: { onSchedule: () => void }) {
     return (
         <section className="hero">
-            <img src={images.hero} alt="여행 분위기를 표현한 해안 도시 사진" />
+            <Photo
+                src={images.hero}
+                alt="여행 분위기를 표현한 해안 도시 사진"
+            />
             <div className="hero-shade" />
             <div className="hero-content">
                 <span className="eyebrow">CHINA &nbsp; / &nbsp; YANTAI</span>

@@ -1,3 +1,5 @@
+import { Photo } from "../components/common/Photo";
+import { destination } from "../data/yantai/destination";
 import { ChevronRight, Compass, Languages } from "lucide-react";
 import { days } from "../data/yantai/itinerary";
 import { categories } from "../data/yantai/categories";
@@ -9,15 +11,37 @@ export function HomePage({
     openDay,
     explore,
     openSection,
+    onDestination,
 }: {
     navigate: (page: Page) => void;
     openDay: (day: number) => void;
     explore: (filter: string) => void;
     openSection: (section: Section) => void;
+    onDestination: () => void;
 }) {
     return (
         <>
             <TripHero onSchedule={() => openDay(0)} />
+
+            <section className="home-section">
+                <div className="section-heading">
+                    <div>
+                        <span className="section-kicker">
+                            DESTINATION GUIDE
+                        </span>
+                        <h2>{destination.name} 여행지 소개</h2>
+                    </div>
+                </div>
+                <button className="destination-link" onClick={onDestination}>
+                    <Photo src={destination.image} alt="" loading="lazy" />
+                    <span>
+                        {destination.summary}
+                        <strong>
+                            여행 가이드 보기 <ChevronRight size={17} />
+                        </strong>
+                    </span>
+                </button>
+            </section>
 
             <section className="home-section itinerary-preview">
                 <div className="section-heading">
@@ -37,7 +61,7 @@ export function HomePage({
                             className="day-circle"
                             onClick={() => openDay(index)}
                         >
-                            <img src={item.image} alt="" />
+                            <Photo src={item.image} alt="" />
                             <span className="day-number">DAY {index + 1}</span>
                             <strong>{item.title}</strong>
                         </button>
@@ -61,7 +85,7 @@ export function HomePage({
                             key={item.title}
                             onClick={() => explore(item.filter)}
                         >
-                            <img src={item.image} alt="" loading="lazy" />
+                            <Photo src={item.image} alt="" loading="lazy" />
                             <div className="category-shade" />
                             <div className="category-content">
                                 <item.icon size={19} />

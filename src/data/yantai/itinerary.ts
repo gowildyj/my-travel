@@ -1,6 +1,21 @@
+import type { ContentLink } from "../../types/content";
 import { images } from "./images";
 
-export const days = [
+type ItineraryEvent = {
+    time: string;
+    title: string;
+    desc: string;
+    image?: string;
+    destination?: ContentLink;
+};
+
+type ItineraryDay = {
+    title: string;
+    image: string;
+    events: ItineraryEvent[];
+};
+
+export const days: ItineraryDay[] = [
     {
         title: "옌타이 도착",
         image: images.airport,
@@ -38,18 +53,21 @@ export const days = [
             {
                 time: "오전",
                 title: "차오양 거리",
+                destination: { kind: "places", id: 1 },
                 desc: "朝阳街 · 거리 구경",
                 image: images.city,
             },
             {
                 time: "오후",
                 title: "카페에서 휴식",
+                destination: { kind: "restaurants", id: 5 },
                 desc: "커피와 디저트",
                 image: images.cafe,
             },
             {
                 time: "저녁",
                 title: "산둥 요리",
+                destination: { kind: "restaurants", id: 11 },
                 desc: "현지 식당에서 저녁 식사",
                 image: images.food,
             },
@@ -68,6 +86,7 @@ export const days = [
             {
                 time: "오후",
                 title: "온천과 찜질방",
+                destination: { kind: "places", id: 7 },
                 desc: "시설 및 예약 미정",
                 image: images.spa,
             },
@@ -86,6 +105,7 @@ export const days = [
             {
                 time: "오전",
                 title: "시장과 기념품 쇼핑",
+                destination: { kind: "places", id: 6 },
                 desc: "여행의 마지막 쇼핑",
                 image: images.shopping,
             },

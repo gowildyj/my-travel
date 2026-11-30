@@ -1,5 +1,7 @@
 import { Heart } from "lucide-react";
-import type { Place } from "../../types/travel";
+import type { TravelContent } from "../../types/content";
+import { contentCategory } from "../../data/yantai/catalog";
+import { Photo } from "../common/Photo";
 
 export function PlaceCard({
     item,
@@ -7,9 +9,9 @@ export function PlaceCard({
     setSelected,
     toggleFavorite,
 }: {
-    item: Place;
+    item: TravelContent;
     favorite: boolean;
-    setSelected: (item: Place) => void;
+    setSelected: (item: TravelContent) => void;
     toggleFavorite: (id: number) => void;
 }) {
     return (
@@ -17,9 +19,10 @@ export function PlaceCard({
             <div className="place-image">
                 <button
                     className="photo-button"
+                    aria-label={`${item.name} 상세 보기`}
                     onClick={() => setSelected(item)}
                 >
-                    <img src={item.image} alt="" loading="lazy" />
+                    <Photo src={item.image} alt="" loading="lazy" />
                 </button>
                 <button
                     className={`favorite-button ${favorite ? "liked" : ""}`}
@@ -34,9 +37,9 @@ export function PlaceCard({
                 </button>
             </div>
             <button className="place-info" onClick={() => setSelected(item)}>
-                <span>{item.category}</span>
+                <span>{contentCategory(item)}</span>
                 <h3>{item.name}</h3>
-                <p>{item.chinese}</p>
+                <p>{item.localName}</p>
             </button>
         </article>
     );

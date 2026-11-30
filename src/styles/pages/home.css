@@ -301,3 +301,11 @@
   color: #91998b;
   font-size: 13px;
 }
+
+.hero {
+  background: var(--primary-dark);
+}
+
+.category-card {
+  background: var(--primary-dark);
+}

@@ -1,10 +1,9 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
     HashRouter,
     Navigate,
     Route,
     Routes,
-    matchPath,
     useLocation,
     useNavigate,
 } from "react-router-dom";
@@ -14,10 +13,16 @@ import { PageHeader } from "./components/common/PageHeader";
 import { Toast } from "./components/common/Toast";
 import { FamilySelector } from "./components/travel/FamilySelector";
 import { currentTrip } from "./data/trips";
-import { places } from "./data/yantai/places";
+import { catalog } from "./data/yantai/catalog";
+import { guideTopics } from "./data/yantai/destination";
+import { foods } from "./data/yantai/foods";
+import { phrasebook } from "./data/yantai/phrases";
 import { useSaved } from "./hooks/useSaved";
 import { BudgetPage } from "./pages/BudgetPage";
 import { ChecklistPage } from "./pages/ChecklistPage";
+import { DestinationPage } from "./pages/DestinationPage";
+import { GuideDetailPage } from "./pages/GuideDetailPage";
+import { PhraseDisplayPage } from "./pages/PhraseDisplayPage";
 import { ExplorePage } from "./pages/ExplorePage";
 import { HomePage } from "./pages/HomePage";
 import { ItineraryPage } from "./pages/ItineraryPage";
@@ -26,7 +31,8 @@ import { NotesPage } from "./pages/NotesPage";
 import { PhrasesPage } from "./pages/PhrasesPage";
 import { PlaceDetailPage } from "./pages/PlaceDetailPage";
 import { ReservationsPage } from "./pages/ReservationsPage";
-import type { Page, Place, Section } from "./types/travel";
+import type { ContentLink, TravelPhrase } from "./types/content";
+import type { Page, Section } from "./types/travel";
 
 const tripPath = `/trips/${currentTrip.id}`;
 const pagePaths: Record<Page, string> = {
@@ -45,53 +51,90 @@ const sections = {
     phrases: { path: "phrases", title: "여행 중국어" },
 } satisfies Record<Section, { path: string; title: string }>;
 
-const detailPattern = `${tripPath}/:category/:id`;
+const destinationPath = `${tripPath}/destination`;
+const phrasesPath = `${tripPath}/${sections.phrases.path}`;
 
 type DetailState = {
-    exploreLocation: Location;
+    background: Location;
+    scroll: number;
+    day: number;
+    filter: string;
 };
 
-function detailPath(place: Place) {
-    const category =
-        place.category === "먹거리"
-            ? "foods"
-            : place.category === "식당 · 카페"
-              ? "restaurants"
-              : "places";
-    return `${tripPath}/${category}/${place.id}`;
+function detailPath({ kind, id }: ContentLink) {
+    return `${tripPath}/${kind}/${id}`;
 }
 
 function TravelApp() {
     const location = useLocation();
     const go = useNavigate();
-    const [day, setDay] = useState(0);
-    const [filter, setFilter] = useState("전체");
+    const navigationState = location.state as DetailState | null;
+    const [day, setDay] = useState(navigationState?.day ?? 0);
+    const [filter, setFilter] = useState(navigationState?.filter ?? "전체");
+    const [phraseFavorites, setPhraseFavorites] = useSaved<string[]>(
+        `mt:phrase-favorites:${phrasebook.languageTag}`,
+        [],
+    );
     const [profileOpen, setProfileOpen] = useState(false);
     const [member, setMember] = useSaved("mt:member", "나");
     const [favorites, setFavorites] = useSaved<number[]>("mt:favorites", []);
     const [toast, setToast] = useState("");
 
-    const match = matchPath(detailPattern, location.pathname);
-    const selected =
-        match &&
-        places.find((place) => detailPath(place) === location.pathname);
-    const detailState = selected
-        ? (location.state as DetailState | null)
-        : null;
-    const pageLocation = detailState?.exploreLocation ?? location;
+    const path = location.pathname.replace(/\/$/u, "");
+    const selected = catalog.find((item) => detailPath(item) === path);
+    const topic = guideTopics.find(
+        (item) => `${destinationPath}/${item.id}` === path,
+    );
+    const phrase = phrasebook.phrases.find(
+        (item) => `${phrasesPath}/${item.id}` === path,
+    );
+    const detailFallback = selected
+        ? pagePaths.explore
+        : topic
+          ? destinationPath
+          : phrase
+            ? phrasesPath
+            : undefined;
+    const detailState = detailFallback ? navigationState : null;
+    const pageLocation =
+        detailState?.background ??
+        (detailFallback
+            ? { ...location, pathname: detailFallback, search: "", hash: "" }
+            : location);
     const pagePath = pageLocation.pathname;
     const page =
-        selected || pagePath === pagePaths.explore
+        pagePath === pagePaths.explore
             ? "explore"
             : pagePath === pagePaths.schedule
               ? "schedule"
-              : pagePath === pagePaths.home
+              : pagePath === pagePaths.home || pagePath === destinationPath
                 ? "home"
                 : "manage";
 
+    // The background route remains mounted while a detail is active.
+    // Restore its exact scroll offset after the overlay releases the scroll lock.
+    const previous = useRef<{ path: string; state: DetailState | null } | null>(
+        null,
+    );
     useLayoutEffect(() => {
-        window.scrollTo({ top: 0, behavior: "instant" });
-    }, [pagePath]);
+        const prior = previous.current;
+        previous.current = { path: pagePath, state: detailState };
+        if (detailFallback) return;
+
+        if (prior?.state?.background.pathname === pagePath) {
+            window.scrollTo({ top: prior.state.scroll, behavior: "instant" });
+        } else if (prior?.path !== pagePath) {
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
+    }, [detailFallback, detailState, pagePath]);
+
+    useEffect(() => {
+        const original = window.history.scrollRestoration;
+        window.history.scrollRestoration = "manual";
+        return () => {
+            window.history.scrollRestoration = original;
+        };
+    }, []);
 
     useEffect(() => {
         if (!toast) return;
@@ -121,15 +164,34 @@ function TravelApp() {
         navigate("explore");
     }
 
-    function openDetail(place: Place) {
-        go(detailPath(place), {
-            state: { exploreLocation: location } satisfies DetailState,
+    function openDetail(next: string) {
+        go(next, {
+            state:
+                detailState ??
+                ({
+                    background: pageLocation,
+                    scroll: window.scrollY,
+                    day,
+                    filter,
+                } satisfies DetailState),
         });
     }
 
     function closeDetail() {
         if (detailState) go(-1);
-        else go(pagePaths.explore, { replace: true });
+        else if (detailFallback) go(detailFallback, { replace: true });
+    }
+
+    function openPhrase(item: TravelPhrase) {
+        openDetail(`${phrasesPath}/${item.id}`);
+    }
+
+    function togglePhraseFavorite(id: string) {
+        setPhraseFavorites((previous) =>
+            previous.includes(id)
+                ? previous.filter((value) => value !== id)
+                : [...previous, id],
+        );
     }
 
     function toggleFavorite(id: number) {
@@ -155,7 +217,15 @@ function TravelApp() {
         reservations: <ReservationsPage />,
         expenses: <BudgetPage member={member} />,
         shopping: <ChecklistPage key="shopping" isShopping />,
-        phrases: <PhrasesPage copy={copy} />,
+        phrases: (
+            <PhrasesPage
+                book={phrasebook}
+                favorites={phraseFavorites}
+                toggleFavorite={togglePhraseFavorite}
+                onShow={openPhrase}
+                copy={copy}
+            />
+        ),
     };
 
     const explorePage = (
@@ -164,7 +234,7 @@ function TravelApp() {
             setFilter={setFilter}
             favorites={favorites}
             toggleFavorite={toggleFavorite}
-            setSelected={openDetail}
+            setSelected={(item) => openDetail(detailPath(item))}
         />
     );
 
@@ -174,7 +244,7 @@ function TravelApp() {
                 member={member}
                 page={page}
                 pagePath={pagePath}
-                obscured={Boolean(selected) || profileOpen}
+                obscured={Boolean(detailFallback) || profileOpen}
                 navigate={navigate}
                 onProfile={() => setProfileOpen(true)}
             >
@@ -187,12 +257,31 @@ function TravelApp() {
                                 openDay={openDay}
                                 explore={explore}
                                 openSection={openSection}
+                                onDestination={() => go(destinationPath)}
                             />
                         }
                     />
                     <Route
                         path={pagePaths.schedule}
-                        element={<ItineraryPage day={day} setDay={setDay} />}
+                        element={
+                            <ItineraryPage
+                                day={day}
+                                setDay={setDay}
+                                onDestination={(item) =>
+                                    openDetail(detailPath(item))
+                                }
+                            />
+                        }
+                    />
+                    <Route
+                        path={destinationPath}
+                        element={
+                            <DestinationPage
+                                onTopic={(id) =>
+                                    openDetail(`${destinationPath}/${id}`)
+                                }
+                            />
+                        }
                     />
                     <Route path={pagePaths.explore} element={explorePage} />
                     <Route
@@ -224,13 +313,7 @@ function TravelApp() {
                     )}
                     <Route
                         path="*"
-                        element={
-                            selected ? (
-                                explorePage
-                            ) : (
-                                <Navigate to={pagePaths.home} replace />
-                            )
-                        }
+                        element={<Navigate to={pagePaths.home} replace />}
                     />
                 </Routes>
             </AppLayout>
@@ -243,9 +326,22 @@ function TravelApp() {
             )}
             {selected && (
                 <PlaceDetailPage
-                    selected={selected}
+                    item={selected}
+                    book={phrasebook}
+                    foods={foods}
+                    onFood={(item) => openDetail(detailPath(item))}
+                    onPhrase={openPhrase}
                     favorite={favorites.includes(selected.id)}
                     toggleFavorite={toggleFavorite}
+                    copy={copy}
+                    onClose={closeDetail}
+                />
+            )}
+            {topic && <GuideDetailPage topic={topic} onClose={closeDetail} />}
+            {phrase && (
+                <PhraseDisplayPage
+                    phrase={phrase}
+                    languageTag={phrasebook.languageTag}
                     copy={copy}
                     onClose={closeDetail}
                 />

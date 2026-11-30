@@ -35,3 +35,54 @@
   font-size: 14px;
   color: #879183;
 }
+
+.phrase-controls {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.phrase-controls label {
+  font-weight: 700;
+}
+
+.phrase-controls input {
+  width: 100%;
+  min-height: 48px;
+}
+
+.phrase-controls .chips {
+  margin: 0;
+}
+
+.phrase-controls > button {
+  justify-self: start;
+}
+
+.phrase-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.phrase-actions button {
+  min-height: 44px;
+}
+
+.phrase-display {
+  display: grid;
+  gap: 16px;
+  align-content: center;
+  justify-items: center;
+  min-height: 65dvh;
+  text-align: center;
+}
+
+.phrase-display p {
+  color: var(--primary-dark);
+  font-size: clamp(38px, 10vw, 70px);
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}

@@ -1,7 +1,7 @@
 import { Heart } from "lucide-react";
-import { places } from "../data/yantai/places";
+import { catalog, contentCategory } from "../data/yantai/catalog";
 import { PlaceCard } from "../components/travel/PlaceCard";
-import type { Place } from "../types/travel";
+import type { TravelContent } from "../types/content";
 
 export function ExplorePage({
     filter,
@@ -14,7 +14,7 @@ export function ExplorePage({
     setFilter: (filter: string) => void;
     favorites: number[];
     toggleFavorite: (id: number) => void;
-    setSelected: (item: Place) => void;
+    setSelected: (item: TravelContent) => void;
 }) {
     return (
         <>
@@ -36,6 +36,7 @@ export function ExplorePage({
                     <button
                         key={item}
                         className={`chip ${filter === item ? "active" : ""}`}
+                        aria-pressed={filter === item}
                         onClick={() => setFilter(item)}
                     >
                         {item}
@@ -44,13 +45,13 @@ export function ExplorePage({
             </div>
 
             <div className="place-grid">
-                {places
+                {catalog
                     .filter(
                         (item) =>
                             filter === "전체" ||
                             (filter === "저장한 곳"
                                 ? favorites.includes(item.id)
-                                : item.category === filter),
+                                : contentCategory(item) === filter),
                     )
                     .map((item) => (
                         <PlaceCard

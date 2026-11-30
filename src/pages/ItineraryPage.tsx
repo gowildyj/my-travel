@@ -1,12 +1,16 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Photo } from "../components/common/Photo";
+import type { ContentLink } from "../types/content";
 import { days } from "../data/yantai/itinerary";
 
 export function ItineraryPage({
     day,
     setDay,
+    onDestination,
 }: {
     day: number;
     setDay: (day: number) => void;
+    onDestination: (destination: ContentLink) => void;
 }) {
     return (
         <>
@@ -30,7 +34,7 @@ export function ItineraryPage({
             </div>
 
             <div className="schedule-cover">
-                <img src={days[day].image} alt="" />
+                <Photo src={days[day].image} alt="" />
                 <div>
                     <span>DAY 0{day + 1}</span>
                     <h2>{days[day].title}</h2>
@@ -58,17 +62,30 @@ export function ItineraryPage({
             </div>
 
             <div className="timeline">
-                {days[day].events.map((event, index) => (
+                {days[day].events.map(({ destination, ...event }, index) => (
                     <article className="timeline-item" key={index}>
                         <div className="timeline-marker">
                             <span />
                         </div>
                         <div className="timeline-body">
                             <span className="event-time">{event.time}</span>
-                            <h3>{event.title}</h3>
+                            <h3>
+                                {destination ? (
+                                    <button
+                                        className="timeline-link"
+                                        onClick={() =>
+                                            onDestination(destination)
+                                        }
+                                    >
+                                        {event.title} <ChevronRight size={17} />
+                                    </button>
+                                ) : (
+                                    event.title
+                                )}
+                            </h3>
                             <p>{event.desc}</p>
                         </div>
-                        <img src={event.image} alt="" loading="lazy" />
+                        <Photo src={event.image} alt="" loading="lazy" />
                     </article>
                 ))}
             </div>

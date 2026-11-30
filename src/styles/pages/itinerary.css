@@ -169,3 +169,21 @@
   height: 76px;
   border-radius: 13px;
 }
+
+.schedule-cover {
+  background: var(--primary-dark);
+}
+
+.timeline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--primary-dark);
+  text-align: left;
+}
+
+.timeline-link svg {
+  flex-shrink: 0;
+}

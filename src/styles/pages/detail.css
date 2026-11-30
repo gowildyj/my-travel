@@ -1,41 +1,50 @@
-.detail-sheet {
-  padding: 0 0 calc(20px + env(safe-area-inset-bottom));
+.detail-overlay {
+  align-items: stretch;
+  background: var(--background);
 }
 
-.detail-cover {
-  position: relative;
-  height: 245px;
+.detail-sheet {
+  width: min(100%, 680px);
+  overflow: auto;
+  background: var(--background);
+  overscroll-behavior: contain;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+
+html:has(.detail-overlay) {
   overflow: hidden;
 }
 
-.detail-cover > img {
-  height: 100%;
+.detail-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: calc(10px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    8px max(16px, env(safe-area-inset-left));
+  background: var(--background);
 }
 
-.close-floating {
-  position: absolute;
-  right: 16px;
-  top: 16px;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 50%;
+.detail-toolbar .back-link {
+  min-height: 44px;
+  margin: 0;
+}
+
+.detail-cover > img {
+  height: clamp(185px, 38vh, 300px);
 }
 
 .detail-content {
-  padding: 24px;
+  padding: 24px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left));
 }
 
 .detail-content h2 {
   font-size: 27px;
   letter-spacing: -1px;
+  overflow-wrap: anywhere;
 }
 
 .detail-content > p {
   margin: 15px 0;
-  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -43,6 +52,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   border-radius: 13px;
   background: #e8eee5;
   padding: 9px 14px;
@@ -51,20 +61,51 @@
 
 .chinese-name strong {
   font-size: 25px;
+  overflow-wrap: anywhere;
 }
 
-.detail-overlay {
-  align-items: stretch;
-  background: var(--background);
+.detail-facts > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.detail-overlay .detail-sheet {
-  max-height: none;
+.detail-facts dt {
+  font-weight: 700;
+}
+
+.detail-facts dd {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
   margin: 0;
-  border-radius: 0;
-  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
 }
 
-html:has(.detail-overlay) {
-  overflow: hidden;
+.detail-facts dd button,
+.detail-content .section-heading button {
+  flex-shrink: 0;
+}
+
+.detail-related {
+  margin: 24px 0;
+}
+
+.detail-related h3 {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.detail-related img {
+  margin-top: 12px;
+  border-radius: 12px;
+}
+
+.map-link {
+  min-height: 44px;
+  margin-top: 10px;
 }

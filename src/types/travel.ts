@@ -7,15 +7,6 @@ export type Section =
     | "shopping"
     | "phrases";
 
-export type Place = {
-    id: number;
-    name: string;
-    chinese: string;
-    category: string;
-    image: string;
-    description: string;
-};
-
 export type ChecklistItem = {
     id: string;
     text: string;
