@@ -1,0 +1,51 @@
+/* ========================================
+   BOTTOM NAVIGATION
+======================================== */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 680px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 10px calc(9px + env(safe-area-inset-bottom));
+  background: rgba(252, 251, 248, 0.96);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid #e8e8e0;
+}
+
+.bottom-nav button {
+  position: relative;
+  min-height: 53px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #7d857f;
+  border-radius: 14px;
+}
+
+.bottom-nav button span {
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 550;
+}
+
+.bottom-nav button.nav-active {
+  color: var(--primary);
+}
+
+.bottom-nav button.nav-active svg {
+  background: var(--primary-light);
+  border-radius: 12px;
+  box-sizing: content-box;
+  padding: 4px 17px;
+}
+
+.bottom-nav button.nav-active span {
+  font-weight: 750;
+}

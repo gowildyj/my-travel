@@ -1,0 +1,64 @@
+/* ========================================
+   BOTTOM SHEETS
+======================================== */
+
+.overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: rgba(16, 27, 21, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  animation: overlay-enter 150ms ease-out;
+}
+
+.bottom-sheet {
+  width: min(100%, 680px);
+  max-height: 88dvh;
+  overflow: auto;
+  background: var(--background);
+  border-radius: 27px 27px 0 0;
+  padding: 12px 24px calc(26px + env(safe-area-inset-bottom));
+  animation: sheet-enter 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 20px;
+  background: #cbd2c8;
+  margin: 0 auto 16px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0 5px;
+}
+
+.profile-option {
+  min-height: 132px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 10px;
+}
+
+.profile-option.selected {
+  border: 1.5px solid var(--primary);
+  background: var(--primary-light);
+}
+
+.profile-option > svg {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--primary);
+}

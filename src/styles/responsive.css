@@ -1,0 +1,95 @@
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (min-width: 700px) {
+  .app-shell {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .main-content {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .app-header {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .hero {
+    min-height: 390px;
+  }
+
+  .hero-content {
+    padding: 60px 35px;
+  }
+
+  .day-circle img {
+    width: 100px;
+  }
+
+  .day-circle:not(:last-child)::after {
+    top: 50px;
+  }
+
+  .day-circle strong {
+    font-size: 14px;
+  }
+
+  .category-content {
+    padding: 6px;
+  }
+
+  .category-content strong {
+    font-size: 18px;
+  }
+
+  .place-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bottom-sheet {
+    border-radius: 27px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .main-content {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .hero-content {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+
+  .day-circles {
+    gap: 5px;
+  }
+
+  .day-circle strong {
+    font-size: 11px;
+  }
+
+  .category-content {
+    gap: 4px;
+  }
+
+  .category-content strong {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

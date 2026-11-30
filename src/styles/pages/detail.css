@@ -1,0 +1,70 @@
+.detail-sheet {
+  padding: 0 0 calc(20px + env(safe-area-inset-bottom));
+}
+
+.detail-cover {
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+}
+
+.detail-cover > img {
+  height: 100%;
+}
+
+.close-floating {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+}
+
+.detail-content {
+  padding: 24px;
+}
+
+.detail-content h2 {
+  font-size: 27px;
+  letter-spacing: -1px;
+}
+
+.detail-content > p {
+  margin: 15px 0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.chinese-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 13px;
+  background: #e8eee5;
+  padding: 9px 14px;
+  color: var(--primary-dark);
+}
+
+.chinese-name strong {
+  font-size: 25px;
+}
+
+.detail-overlay {
+  align-items: stretch;
+  background: var(--background);
+}
+
+.detail-overlay .detail-sheet {
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  overscroll-behavior: contain;
+}
+
+html:has(.detail-overlay) {
+  overflow: hidden;
+}

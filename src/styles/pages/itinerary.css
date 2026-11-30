@@ -1,0 +1,171 @@
+/* ========================================
+   ITINERARY
+======================================== */
+
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.day-tabs button {
+  min-height: 72px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.day-tabs button span {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.day-tabs button strong {
+  font-size: 11px;
+  letter-spacing: -0.4px;
+}
+
+.day-tabs button.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.day-tabs button.active span {
+  color: #cfe1d2;
+}
+
+.schedule-cover {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  isolation: isolate;
+  background: #899b8b;
+}
+
+.schedule-cover img {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.schedule-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #0009, transparent);
+}
+
+.schedule-cover > div {
+  position: absolute;
+  bottom: 21px;
+  left: 22px;
+  color: white;
+}
+
+.schedule-cover span {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.schedule-cover h2 {
+  font-size: 27px;
+  letter-spacing: -1px;
+}
+
+.schedule-heading {
+  margin-top: 26px;
+}
+
+.day-arrows {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.day-arrows button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 108px;
+}
+
+.timeline-marker {
+  align-self: stretch;
+  width: 16px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.timeline-marker span {
+  position: absolute;
+  top: 21px;
+  left: 3px;
+  height: 10px;
+  width: 10px;
+  background: var(--primary);
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.timeline-item:not(:last-child) .timeline-marker::after {
+  position: absolute;
+  content: "";
+  top: 25px;
+  bottom: -25px;
+  left: 7px;
+  width: 1px;
+  background: #cbdacc;
+}
+
+.timeline-body {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 0;
+}
+
+.event-time {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 650;
+}
+
+.timeline-body h3 {
+  font-size: 16px;
+  letter-spacing: -0.4px;
+  margin: 4px 0;
+}
+
+.timeline-body p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.timeline-item > img {
+  width: 84px;
+  height: 76px;
+  border-radius: 13px;
+}

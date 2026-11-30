@@ -1,0 +1,315 @@
+/* ========================================
+   MANAGEMENT
+======================================== */
+
+.family-panel {
+  padding: 20px 16px;
+  background: #edf0e8;
+  border-radius: 20px;
+  margin-bottom: 28px;
+}
+
+.family-panel .section-heading h2 {
+  font-size: 18px;
+}
+
+.family-panel .section-heading svg {
+  color: var(--primary);
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.family-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 104px;
+  padding: 8px 3px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+}
+
+.family-grid .selected-member {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: #c4d4c3;
+}
+
+.family-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.family-grid strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.member-selected {
+  font-size: 10px;
+  color: var(--primary);
+}
+
+.management-group {
+  margin-bottom: 26px;
+}
+
+.management-group > h2 {
+  font-size: 13px;
+  font-weight: 650;
+  color: #899086;
+  padding-bottom: 9px;
+}
+
+.management-row {
+  min-height: 76px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.management-icon {
+  height: 47px;
+  width: 47px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #e8eee5;
+  color: var(--primary);
+}
+
+.management-label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.management-label strong {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.management-label small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.management-row > svg {
+  color: #9ca69a;
+}
+
+/* ========================================
+   CHECKLIST / NOTES / RESERVATIONS
+======================================== */
+
+.progress-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 15px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 20px;
+  background: #d5dfd3;
+  overflow: hidden;
+}
+
+.progress-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width 200ms;
+}
+
+.checklist-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 59px;
+  border-bottom: 1px solid var(--border);
+}
+
+.checklist-row > span {
+  flex: 1;
+  font-size: 16px;
+}
+
+.check-button {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  position: relative;
+  isolation: isolate;
+}
+
+.check-button::before {
+  content: "";
+  width: 25px;
+  height: 25px;
+  border: 1.5px solid #b8c8b8;
+  background: white;
+  border-radius: 8px;
+  position: absolute;
+  z-index: -1;
+}
+
+.check-button.checked {
+  color: white;
+}
+
+.check-button.checked::before {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.completed-text {
+  color: #9ba398;
+  text-decoration: line-through;
+}
+
+.add-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.add-row input {
+  min-width: 0;
+  flex: 1;
+}
+
+.note-list,
+.reservation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.note-card,
+.reservation-card {
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: white;
+  padding: 16px;
+}
+
+.note-card .section-heading {
+  margin-bottom: 4px;
+}
+
+.note-card p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reservation-card textarea {
+  border: 0;
+  padding: 8px 0;
+  font-size: 16px;
+  background: #fafbf8;
+}
+
+.reservation-card h3 {
+  font-size: 18px;
+}
+
+.status-pill {
+  border-radius: 20px;
+  background: #f3ece0;
+  color: #8a754d;
+  font-size: 12px;
+  padding: 9px 12px;
+  min-height: 40px;
+}
+
+.status-pill.confirmed {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* ========================================
+   EXPENSES
+======================================== */
+
+.expense-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  padding: 23px;
+  background: var(--primary);
+  color: white;
+  border-radius: 19px;
+  margin-bottom: 25px;
+}
+
+.expense-summary span {
+  color: #d1e3d5;
+  font-size: 13px;
+}
+
+.expense-summary h2 {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 12px;
+}
+
+.expense-form {
+  margin-bottom: 24px;
+}
+
+.expense-form .add-row {
+  margin-top: 9px;
+}
+
+.expense-form select {
+  width: 115px;
+}
+
+.expense-row {
+  min-height: 73px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.expense-row > div {
+  flex: 1;
+}
+
+.expense-row p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.expense-row strong {
+  font-size: 15px;
+}
