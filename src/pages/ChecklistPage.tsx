@@ -80,6 +80,7 @@ export function ChecklistPage({
             </div>
 
             <form
+                data-unsaved-draft={draft.length > 0}
                 className="add-row"
                 onSubmit={(event) => {
                     event.preventDefault();

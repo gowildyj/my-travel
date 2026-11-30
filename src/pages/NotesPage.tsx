@@ -13,6 +13,7 @@ export function NotesPage() {
         <>
             <OwnerTabs owner={owner} setOwner={setOwner} />
             <form
+                data-unsaved-draft={draft.length > 0}
                 onSubmit={(event) => {
                     event.preventDefault();
                     if (!draft.trim()) return;

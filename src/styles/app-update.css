@@ -1,0 +1,65 @@
+.app-update-banner,
+.app-update-warning {
+  margin: 0 max(20px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left));
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.app-update-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.app-update-banner span {
+  flex: 1;
+}
+
+.app-update-banner button,
+.app-version-actions button {
+  min-height: 44px;
+}
+
+.app-update-banner button {
+  white-space: nowrap;
+}
+
+.app-update-warning {
+  padding-block: 10px;
+  font-size: 14px;
+}
+
+.app-version-settings dl {
+  display: grid;
+  gap: 10px;
+  margin-block: 12px;
+}
+
+.app-version-settings dl > div {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  gap: 8px;
+}
+
+.app-version-settings dt {
+  font-weight: 600;
+}
+
+.app-version-settings dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-version-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.app-version-settings p {
+  margin-top: 8px;
+  color: var(--muted);
+}

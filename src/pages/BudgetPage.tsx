@@ -31,6 +31,7 @@ export function BudgetPage({ member }: { member: string }) {
             </div>
 
             <form
+                data-unsaved-draft={draft.length > 0 || amount.length > 0}
                 className="expense-form"
                 onSubmit={(event) => {
                     event.preventDefault();

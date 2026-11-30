@@ -1,3 +1,4 @@
+import { AppVersionSettings } from "../components/travel/AppVersionSettings";
 import {
     ChevronRight,
     Languages,
@@ -125,6 +126,7 @@ export function ManagePage({
                     ))}
                 </section>
             ))}
+            <AppVersionSettings />
         </>
     );
 }
