@@ -229,15 +229,42 @@
   overflow-wrap: anywhere;
 }
 
-.reservation-card textarea {
-  border: 0;
-  padding: 8px 0;
-  font-size: 16px;
-  background: #fafbf8;
+.reservation-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0 0 8px;
+  text-align: left;
 }
 
-.reservation-card h3 {
+.reservation-open strong {
+  display: block;
   font-size: 18px;
+}
+
+.reservation-open small {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.reservation-open svg {
+  flex-shrink: 0;
+  color: var(--primary-dark);
+}
+
+.reservation-memo {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.reservation-memo textarea {
+  background: #fafbf8;
+  font-weight: 400;
 }
 
 .status-pill {
@@ -289,7 +316,8 @@
 }
 
 .expense-form select {
-  width: 115px;
+  width: 104px;
+  flex-shrink: 0;
 }
 
 .expense-row {
@@ -301,8 +329,18 @@
   border-bottom: 1px solid var(--border);
 }
 
-.expense-row > div {
+.expense-row > div:first-child {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.expense-total {
+  text-align: right;
+}
+
+.expense-entry-row {
+  margin-bottom: 9px;
 }
 
 .expense-row p {
@@ -312,31 +350,6 @@
 
 .expense-row strong {
   font-size: 15px;
-}
-
-.expense-payment {
-  display: flex;
-  gap: 16px;
-  margin-block: 10px;
-}
-
-.expense-payment legend {
-  font-weight: 600;
-}
-
-.expense-payment label {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  min-height: 44px;
-}
-
-.expense-payment input {
-  width: 18px;
-  height: 18px;
-  min-height: 0;
-  padding: 0;
-  accent-color: var(--primary);
 }
 
 .expense-form textarea {

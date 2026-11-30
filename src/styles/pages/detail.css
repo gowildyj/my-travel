@@ -1,5 +1,7 @@
 .detail-overlay {
   align-items: stretch;
+  animation: none;
+  overscroll-behavior: none;
   background: var(--background);
 }
 
@@ -15,17 +17,50 @@ html:has(.detail-overlay) {
   overflow: hidden;
 }
 
-.detail-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  padding: calc(10px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-    8px max(16px, env(safe-area-inset-left));
-  background: var(--background);
+.detail-header {
+  position: relative;
 }
 
-.detail-toolbar .icon-button {
-  color: var(--primary-dark);
-  background: var(--primary-light);
+.detail-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(6px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    0 max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.detail-header:has(img) .detail-toolbar {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.detail-toolbar .detail-close {
+  color: var(--text);
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.detail-close span {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #fcfbf8;
+  box-shadow: 0 1px 4px #18221920;
+}
+
+.detail-sheet .detail-close:hover,
+.detail-sheet .detail-close:active,
+.detail-sheet .detail-favorite:hover,
+.detail-sheet .detail-favorite:active {
+  background: transparent;
+}
+
+.detail-sheet .detail-close,
+.detail-sheet .detail-favorite {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .detail-cover > img {
@@ -74,12 +109,12 @@ html:has(.detail-overlay) {
   border-radius: 6px;
   font-size: 15px;
   font-weight: 700;
-  margin-bottom: 6px;
 }
 
 .detail-content .detail-photo-caption {
   color: var(--muted);
-  font-size: 13px;
+  font-size: inherit;
+  text-align: center;
   margin: 6px 0 0;
 }
 
@@ -126,11 +161,6 @@ html:has(.detail-overlay) {
 
 .detail-related {
   margin: 24px 0;
-}
-
-.detail-related h3 {
-  color: var(--primary-dark);
-  font-weight: 700;
 }
 
 .detail-related img {
@@ -181,7 +211,47 @@ html:has(.detail-overlay) {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #e6eadf;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.detail-visit-tip h3 {
+  background: transparent;
+  padding: 0;
+}
+
+.detail-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  min-height: 48px;
+  border: 1px solid #cdd7ca;
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+  text-align: left;
+  font-weight: 650;
+}
+
+.detail-link-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.detail-link-card svg {
+  flex-shrink: 0;
+  color: var(--muted);
 }
 
 .place-highlights {
@@ -213,6 +283,7 @@ html:has(.detail-overlay) {
 
 .place-highlight figcaption {
   color: var(--muted);
-  font-size: 13px;
+  font-size: inherit;
+  text-align: center;
   margin-top: 5px;
 }

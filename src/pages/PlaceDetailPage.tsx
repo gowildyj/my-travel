@@ -1,4 +1,12 @@
-import { CarTaxiFront, Compass, Heart, Lightbulb, MapPin } from "lucide-react";
+import {
+    CarTaxiFront,
+    ChevronRight,
+    Compass,
+    Heart,
+    Lightbulb,
+    MapPin,
+    MessageCircle,
+} from "lucide-react";
 import { useState } from "react";
 import { CopyButton } from "../components/common/CopyButton";
 import { Photo } from "../components/common/Photo";
@@ -70,12 +78,16 @@ export function PlaceDetailPage({
             : [];
 
     return (
-        <DetailLayout title={item.name} image={item.image} onClose={onClose}>
-            <span className="detail-tag">{contentCategory(item)}</span>
+        <DetailLayout
+            title={item.name}
+            image={item.image}
+            tag={contentCategory(item)}
+            onClose={onClose}
+        >
             <div className="section-heading content-title">
                 <h2>{item.name}</h2>
                 <button
-                    className={`icon-button ${favorite ? "liked" : ""}`}
+                    className={`icon-button detail-favorite ${favorite ? "liked" : ""}`}
                     aria-label="즐겨찾기"
                     aria-pressed={favorite}
                     onClick={() => toggleFavorite(item.id)}
@@ -172,8 +184,7 @@ export function PlaceDetailPage({
             {item.kind === "places" && item.highlights && (
                 <section className="detail-related place-highlights">
                     <h3>
-                        <Compass size={22} aria-hidden="true" /> 왜 유명하고
-                        무엇을 볼까요?
+                        <Compass size={21} aria-hidden="true" /> 둘러볼 곳
                     </h3>
                     {item.highlights.map((highlight) => (
                         <div key={highlight.title} className="place-highlight">
@@ -211,10 +222,11 @@ export function PlaceDetailPage({
                         .map((food) => (
                             <button
                                 key={food.id}
-                                className="guide-row"
+                                className="detail-link-card"
                                 onClick={() => onFood(food)}
                             >
-                                {food.name} 자세히 보기
+                                <span>{food.name}</span>
+                                <ChevronRight size={20} aria-hidden="true" />
                             </button>
                         ))}
                     <Photo
@@ -226,11 +238,14 @@ export function PlaceDetailPage({
             )}
             {orderPhrases.length > 0 && (
                 <section className="detail-related">
-                    <h3>주문할 때 쓰는 표현</h3>
+                    <h3>
+                        <MessageCircle size={20} aria-hidden="true" /> 식당에서
+                        바로 쓰는 말
+                    </h3>
                     {orderPhrases.map((phrase) => (
                         <button
                             key={phrase.id}
-                            className="guide-row"
+                            className="detail-link-card"
                             onClick={() => onPhrase(phrase)}
                         >
                             <span>
@@ -239,6 +254,7 @@ export function PlaceDetailPage({
                                     {phrase.text}
                                 </small>
                             </span>
+                            <ChevronRight size={20} aria-hidden="true" />
                         </button>
                     ))}
                 </section>

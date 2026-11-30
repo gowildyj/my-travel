@@ -60,15 +60,28 @@ export function BudgetPage() {
                     setDraft("");
                     setAmount("");
                     setMemo("");
+                    setPayment("card");
                 }}
             >
-                <input
-                    value={draft}
-                    onChange={(event) => setDraft(event.target.value)}
-                    placeholder="지출 내용"
-                    aria-label="지출 내용"
-                />
-                <div className="add-row">
+                <div className="add-row expense-entry-row">
+                    <select
+                        aria-label="결제 수단"
+                        value={payment}
+                        onChange={(event) =>
+                            setPayment(event.target.value as "card" | "cash")
+                        }
+                    >
+                        <option value="card">카드</option>
+                        <option value="cash">현금</option>
+                    </select>
+                    <input
+                        value={draft}
+                        onChange={(event) => setDraft(event.target.value)}
+                        placeholder="지출 내용"
+                        aria-label="지출 내용"
+                    />
+                </div>
+                <div className="add-row expense-entry-row">
                     <select
                         aria-label="통화"
                         value={currency}
@@ -89,27 +102,6 @@ export function BudgetPage() {
                         aria-label="지출 금액"
                     />
                 </div>
-                <fieldset className="expense-payment">
-                    <legend>결제 수단</legend>
-                    <label>
-                        <input
-                            type="radio"
-                            name="payment"
-                            checked={payment === "card"}
-                            onChange={() => setPayment("card")}
-                        />{" "}
-                        카드
-                    </label>
-                    <label>
-                        <input
-                            type="radio"
-                            name="payment"
-                            checked={payment === "cash"}
-                            onChange={() => setPayment("cash")}
-                        />{" "}
-                        현금
-                    </label>
-                </fieldset>
                 <textarea
                     value={memo}
                     onChange={(event) => setMemo(event.target.value)}
@@ -130,19 +122,21 @@ export function BudgetPage() {
                     <div className="expense-row" key={item.id}>
                         <div>
                             <strong>{item.title}</strong>
+                            {item.memo && (
+                                <p className="expense-memo">{item.memo}</p>
+                            )}
+                        </div>
+                        <div className="expense-total">
+                            <strong>
+                                {item.currency === "KRW" ? "₩" : "¥"}
+                                {item.amount.toLocaleString("ko-KR")}
+                            </strong>
                             {item.payment && (
                                 <p>
                                     {item.payment === "cash" ? "현금" : "카드"}
                                 </p>
                             )}
-                            {item.memo && (
-                                <p className="expense-memo">{item.memo}</p>
-                            )}
                         </div>
-                        <strong>
-                            {item.currency === "KRW" ? "₩" : "¥"}
-                            {item.amount.toLocaleString("ko-KR")}
-                        </strong>
                         <button
                             className="icon-button"
                             aria-label="지출 삭제"

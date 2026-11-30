@@ -16,6 +16,7 @@ import { currentTrip } from "./data/trips";
 import { catalog } from "./data/yantai/catalog";
 import { guideTopics } from "./data/yantai/destination";
 import { foods } from "./data/yantai/foods";
+import { initialReservations } from "./data/yantai/reservations";
 import { phrasebook } from "./data/yantai/phrases";
 import { useSaved } from "./hooks/useSaved";
 import { BudgetPage } from "./pages/BudgetPage";
@@ -30,9 +31,12 @@ import { ManagePage } from "./pages/ManagePage";
 import { NotesPage } from "./pages/NotesPage";
 import { PhrasesPage } from "./pages/PhrasesPage";
 import { PlaceDetailPage } from "./pages/PlaceDetailPage";
-import { ReservationsPage } from "./pages/ReservationsPage";
+import {
+    ReservationDetailPage,
+    ReservationsPage,
+} from "./pages/ReservationsPage";
 import type { ContentLink, TravelPhrase } from "./types/content";
-import type { Page, Section } from "./types/travel";
+import type { Page, Reservation, Section } from "./types/travel";
 
 const tripPath = `/trips/${currentTrip.id}`;
 const pagePaths: Record<Page, string> = {
@@ -53,6 +57,8 @@ const sections = {
 
 const destinationPath = `${tripPath}/destination`;
 const phrasesPath = `${tripPath}/${sections.phrases.path}`;
+
+const reservationsPath = `${tripPath}/${sections.reservations.path}`;
 
 type DetailState = {
     background: Location;
@@ -78,6 +84,30 @@ function TravelApp() {
     const [profileOpen, setProfileOpen] = useState(false);
     const [member, setMember] = useSaved("mt:member", "나");
     const [favorites, setFavorites] = useSaved<number[]>("mt:favorites", []);
+    const [storedReservations, setStoredReservations] = useSaved<Reservation[]>(
+        "mt:reservations",
+        [],
+    );
+    const reservations = initialReservations
+        .map(
+            (item) =>
+                storedReservations.find((saved) => saved.id === item.id) ??
+                item,
+        )
+        .concat(
+            storedReservations.filter(
+                (saved) =>
+                    !initialReservations.some((item) => item.id === saved.id),
+            ),
+        );
+
+    function updateReservation(item: Reservation) {
+        setStoredReservations((previous) => [
+            ...previous.filter((saved) => saved.id !== item.id),
+            item,
+        ]);
+    }
+
     const [toast, setToast] = useState("");
 
     const path = location.pathname.replace(/\/$/u, "");
@@ -88,13 +118,18 @@ function TravelApp() {
     const phrase = phrasebook.phrases.find(
         (item) => `${phrasesPath}/${item.id}` === path,
     );
+    const reservation = reservations.find(
+        (item) => `${reservationsPath}/${item.id}` === path,
+    );
     const detailFallback = selected
         ? pagePaths.explore
         : topic
           ? destinationPath
           : phrase
             ? phrasesPath
-            : undefined;
+            : reservation
+              ? reservationsPath
+              : undefined;
     const detailState = detailFallback ? navigationState : null;
     const pageLocation =
         detailState?.background ??
@@ -214,7 +249,13 @@ function TravelApp() {
     const sectionPages: Record<Section, React.ReactNode> = {
         checklist: <ChecklistPage key="checklist" />,
         notes: <NotesPage />,
-        reservations: <ReservationsPage />,
+        reservations: (
+            <ReservationsPage
+                reservations={reservations}
+                onUpdate={updateReservation}
+                onOpen={(id) => openDetail(`${reservationsPath}/${id}`)}
+            />
+        ),
         expenses: <BudgetPage />,
         shopping: <ChecklistPage key="shopping" isShopping />,
         phrases: (
@@ -342,6 +383,13 @@ function TravelApp() {
                 <PhraseDisplayPage
                     phrase={phrase}
                     languageTag={phrasebook.languageTag}
+                    onClose={closeDetail}
+                />
+            )}
+            {reservation && (
+                <ReservationDetailPage
+                    item={reservation}
+                    onUpdate={updateReservation}
                     onClose={closeDetail}
                 />
             )}

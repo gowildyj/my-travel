@@ -6,6 +6,7 @@ import { Photo } from "../common/Photo";
 type DetailLayoutProps = {
     title: string;
     image?: string;
+    tag?: string;
     onClose: () => void;
     children: ReactNode;
 };
@@ -13,6 +14,7 @@ type DetailLayoutProps = {
 export function DetailLayout({
     title,
     image,
+    tag,
     onClose,
     children,
 }: DetailLayoutProps) {
@@ -36,21 +38,26 @@ export function DetailLayout({
                     if (event.key === "Escape") onClose();
                 }}
             >
-                <div className="detail-toolbar">
-                    <button
-                        ref={close}
-                        className="icon-button"
-                        aria-label="닫기"
-                        onClick={onClose}
-                    >
-                        <X size={24} />
-                    </button>
-                </div>
-                {image && (
-                    <div className="detail-cover">
-                        <Photo src={image} alt="" />
+                <header className="detail-header">
+                    {image && (
+                        <div className="detail-cover">
+                            <Photo src={image} alt="" />
+                        </div>
+                    )}
+                    <div className="detail-toolbar">
+                        {tag && <span className="detail-tag">{tag}</span>}
+                        <button
+                            ref={close}
+                            className="icon-button detail-close"
+                            aria-label="닫기"
+                            onClick={onClose}
+                        >
+                            <span>
+                                <X size={18} />
+                            </span>
+                        </button>
                     </div>
-                )}
+                </header>
                 <div className="detail-content">{children}</div>
             </section>
         </div>
