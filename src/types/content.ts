@@ -26,6 +26,12 @@ export type Place = ContentIdentity &
         kind: "places";
         category: "가볼 곳" | "쇼핑";
         admission?: string;
+        highlights?: {
+            title: string;
+            text: string;
+            image?: string;
+            caption?: string;
+        }[];
     };
 
 export type Food = ContentIdentity & {

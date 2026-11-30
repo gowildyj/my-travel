@@ -46,7 +46,7 @@ export const days: ItineraryDay[] = [
         events: [
             {
                 time: "아침",
-                title: "젠빙과 두유",
+                title: "지엔빙과 두유",
                 desc: "중국식 아침 식사",
                 image: images.food,
             },

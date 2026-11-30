@@ -325,6 +325,7 @@ function TravelApp() {
             )}
             {selected && (
                 <PlaceDetailPage
+                    key={selected.id}
                     item={selected}
                     book={phrasebook}
                     foods={foods}

@@ -5,9 +5,9 @@ export const foods: Food[] = [
     {
         kind: "foods",
         id: 3,
-        name: "젠빙",
+        name: "지엔빙",
         localName: "煎饼",
-        koreanReading: "젠빙",
+        koreanReading: "지엔빙",
         pronunciation: "Jiānbǐng",
         image: images.market,
         description:

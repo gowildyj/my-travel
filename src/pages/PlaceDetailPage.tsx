@@ -1,4 +1,5 @@
-import { Heart, MapPin } from "lucide-react";
+import { CarTaxiFront, Compass, Heart, Lightbulb, MapPin } from "lucide-react";
+import { useState } from "react";
 import { CopyButton } from "../components/common/CopyButton";
 import { Photo } from "../components/common/Photo";
 import { DetailLayout } from "../components/layout/DetailLayout";
@@ -33,6 +34,7 @@ export function PlaceDetailPage({
     onPhrase,
     onClose,
 }: ContentDetailProps) {
+    const [taxiHelp, setTaxiHelp] = useState(false);
     const visit = item.kind === "foods" ? undefined : item;
     const facts = [
         { label: "지역", value: visit?.area },
@@ -59,7 +61,7 @@ export function PlaceDetailPage({
                     ? (item.price ?? "매장에서 확인")
                     : undefined,
         },
-    ];
+    ].filter((fact) => fact.value);
     const orderPhrases =
         item.kind === "foods"
             ? item.orderPhraseIds.flatMap((id) =>
@@ -69,7 +71,7 @@ export function PlaceDetailPage({
 
     return (
         <DetailLayout title={item.name} image={item.image} onClose={onClose}>
-            <span className="section-kicker">{contentCategory(item)}</span>
+            <span className="detail-tag">{contentCategory(item)}</span>
             <div className="section-heading content-title">
                 <h2>{item.name}</h2>
                 <button
@@ -90,43 +92,110 @@ export function PlaceDetailPage({
             {(item.pronunciation || item.koreanReading) && (
                 <div className="content-pronunciation">
                     {item.pronunciation && <span>{item.pronunciation}</span>}
-                    {item.koreanReading && (
-                        <span>한글로 읽기 · {item.koreanReading}</span>
-                    )}
+                    {item.koreanReading && <span>{item.koreanReading}</span>}
                 </div>
+            )}
+            {item.imageCredit && (
+                <p className="detail-photo-caption">
+                    {item.imageCredit.caption}
+                </p>
             )}
             <p>{item.description}</p>
             {item.sample && (
                 <p className="muted">샘플 정보 · 실제 방문 전에 확인하세요.</p>
             )}
-            <dl className="detail-facts">
-                {facts.map(
-                    ({ label, value, copyable }) =>
-                        value && (
-                            <div key={label}>
-                                <dt>{label}</dt>
-                                <dd>
-                                    <span>{value}</span>
-                                    {copyable && (
-                                        <CopyButton
-                                            label={`${label} 복사`}
-                                            onCopy={() => copy(value)}
-                                        />
+            {facts.length > 0 && (
+                <div className="detail-facts-band">
+                    <dl className="detail-facts">
+                        {facts.map(
+                            ({ label, value, copyable }) =>
+                                value && (
+                                    <div key={label}>
+                                        <dt>{label}</dt>
+                                        <dd>
+                                            <span>{value}</span>
+                                            {copyable && (
+                                                <CopyButton
+                                                    label={`${label} 복사`}
+                                                    onCopy={() => copy(value)}
+                                                />
+                                            )}
+                                        </dd>
+                                    </div>
+                                ),
+                        )}
+                    </dl>
+                </div>
+            )}
+            {(visit?.mapUrl || visit?.address) && (
+                <div className="detail-travel-actions">
+                    {visit.mapUrl && (
+                        <a
+                            className="primary-button"
+                            href={visit.mapUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            <MapPin size={19} aria-hidden="true" /> 지도에서
+                            보기
+                        </a>
+                    )}
+                    {visit.address && (
+                        <button
+                            type="button"
+                            className="primary-button detail-taxi"
+                            aria-expanded={taxiHelp}
+                            aria-controls="detail-taxi-help"
+                            onClick={() => {
+                                setTaxiHelp(!taxiHelp);
+                                if (!taxiHelp && visit.address)
+                                    copy(visit.address);
+                            }}
+                        >
+                            <CarTaxiFront size={19} aria-hidden="true" /> 택시
+                            부르기
+                        </button>
+                    )}
+                </div>
+            )}
+            {taxiHelp && visit?.address && (
+                <aside id="detail-taxi-help" className="detail-taxi-help">
+                    <strong>알리페이에서 滴滴出行 열기</strong>
+                    <p>
+                        출발지를 현재 위치로 선택하고 목적지에 아래 주소를
+                        붙여넣으세요. 승차 위치와 목적지를 확인한 뒤 디디에서
+                        호출하세요.
+                    </p>
+                    <p lang={book.languageTag}>{visit.address}</p>
+                </aside>
+            )}
+            {item.kind === "places" && item.highlights && (
+                <section className="detail-related place-highlights">
+                    <h3>
+                        <Compass size={22} aria-hidden="true" /> 왜 유명하고
+                        무엇을 볼까요?
+                    </h3>
+                    {item.highlights.map((highlight) => (
+                        <div key={highlight.title} className="place-highlight">
+                            <h4>{highlight.title}</h4>
+                            <p>{highlight.text}</p>
+                            {highlight.image && (
+                                <figure>
+                                    <Photo
+                                        src={highlight.image}
+                                        alt={highlight.caption ?? ""}
+                                        loading="lazy"
+                                    />
+                                    {highlight.caption && (
+                                        <figcaption>
+                                            {highlight.caption}
+                                        </figcaption>
                                     )}
-                                </dd>
-                            </div>
-                        ),
-                )}
-            </dl>
-            {visit?.mapUrl && (
-                <a
-                    className="text-link map-link"
-                    href={visit.mapUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                >
-                    <MapPin size={20} /> 지도에서 보기
-                </a>
+                                </figure>
+                            )}
+                        </div>
+                    ))}
+                </section>
             )}
             {visit?.note && (
                 <p>
@@ -175,49 +244,12 @@ export function PlaceDetailPage({
                 </section>
             )}
             {visit?.visitTip && (
-                <section className="detail-related">
-                    <h3>방문 팁</h3>
+                <section className="detail-related detail-visit-tip">
+                    <h3>
+                        <Lightbulb size={21} aria-hidden="true" /> 방문 팁
+                    </h3>
                     <p>{visit.visitTip}</p>
                 </section>
-            )}
-            {visit?.sources && (
-                <section className="detail-related detail-sources">
-                    <h3>참고 자료</h3>
-                    <ul>
-                        {visit.sources.map((source) => (
-                            <li key={source.url}>
-                                <a
-                                    href={source.url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    {source.title}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            )}
-            {item.imageCredit ? (
-                <p className="muted detail-sources">
-                    <a
-                        href={item.imageCredit.url}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        {item.imageCredit.caption}
-                    </a>
-                    {" · "}
-                    <a
-                        href={item.imageCredit.licenseUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        라이선스
-                    </a>
-                </p>
-            ) : (
-                item.image && <p className="muted">사진은 참고 이미지입니다.</p>
             )}
         </DetailLayout>
     );
