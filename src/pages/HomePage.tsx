@@ -1,6 +1,6 @@
 import { Photo } from "../components/common/Photo";
 import { destination } from "../data/yantai/destination";
-import { ChevronRight, Compass, Languages } from "lucide-react";
+import { ChevronRight, Languages } from "lucide-react";
 import { days } from "../data/yantai/itinerary";
 import { categories } from "../data/yantai/categories";
 import { TripHero } from "../components/travel/TripHero";
@@ -69,13 +69,9 @@ export function HomePage({
                 </div>
             </section>
 
-            <section className="home-section">
+            <section className="home-section" aria-labelledby="home-explore-heading">
                 <div className="section-heading">
-                    <div>
-                        <span className="section-kicker">DISCOVER YANTAI</span>
-                        <h2>여행을 즐겨볼까요?</h2>
-                    </div>
-                    <Compass size={23} className="accent-icon" />
+                    <h2 id="home-explore-heading">여행을 즐겨볼까요?</h2>
                 </div>
 
                 <div className="category-grid">
@@ -85,13 +81,14 @@ export function HomePage({
                             key={item.title}
                             onClick={() => explore(item.filter)}
                         >
-                            <Photo src={item.image} alt="" loading="lazy" />
-                            <div className="category-shade" />
-                            <div className="category-content">
-                                <item.icon size={19} />
+                            <span className="category-photo" aria-hidden="true">
+                                <item.icon size={28} />
+                                <Photo src={item.image} alt="" loading="lazy" />
+                            </span>
+                            <span className="category-content">
                                 <strong>{item.title}</strong>
-                                <ChevronRight size={17} />
-                            </div>
+                                <ChevronRight size={18} aria-hidden="true" />
+                            </span>
                         </button>
                     ))}
                 </div>

@@ -38,14 +38,6 @@
     font-size: 14px;
   }
 
-  .category-content {
-    padding: 6px;
-  }
-
-  .category-content strong {
-    font-size: 18px;
-  }
-
   .place-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -73,14 +65,6 @@
 
   .day-circle strong {
     font-size: 11px;
-  }
-
-  .category-content {
-    gap: 4px;
-  }
-
-  .category-content strong {
-    font-size: 13px;
   }
 }
 

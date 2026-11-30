@@ -32,12 +32,6 @@ export function AppVersionSettings() {
                     <dd>{version.version}</dd>
                 </div>
                 <div>
-                    <dt>Git 커밋 SHA</dt>
-                    <dd>
-                        <code>{version.commit}</code>
-                    </dd>
-                </div>
-                <div>
                     <dt>빌드 시간</dt>
                     <dd>
                         <time dateTime={version.builtAt}>
